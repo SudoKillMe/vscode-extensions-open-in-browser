@@ -75,7 +75,7 @@ const safariItem: PickItem = {
 };
 
 const operaItem: PickItem = {
-  description: "Windows, Mac",
+  description: "Windows, Mac, Linux",
   detail: 'A fast, secure, easy-to-use browser',
   label: 'Opera',
   standardName: 'opera',
