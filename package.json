@@ -189,7 +189,7 @@
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
-        "@stylistic/eslint-plugin": "^5.10.0",
+        "@stylistic/eslint-plugin": "^6.1.2",
         "@types/node": "14.18.63",
         "@types/vscode": "1.57.0",
         "eslint": "^10.11.0",
