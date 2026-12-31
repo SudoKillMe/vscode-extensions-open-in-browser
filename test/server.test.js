@@ -35,7 +35,8 @@ module.exports = async () => {
   fs.mkdirSync(path.join(root, 'pages'));
   fs.mkdirSync(path.join(root, 'empty'));
   fs.mkdirSync(path.join(root, '.git'));
-  const entry = path.join(root, 'pages', '中文 #?% &.html');
+  const filename = process.platform === 'win32' ? '中文 #% &.html' : '中文 #?% &.html';
+  const entry = path.join(root, 'pages', filename);
   fs.writeFileSync(entry, '<h1>Hello</h1>');
   fs.writeFileSync(path.join(root, 'index.html'), 'root index');
   fs.writeFileSync(path.join(root, 'pages', 'index.html'), 'pages index');
@@ -68,7 +69,7 @@ module.exports = async () => {
     await manager.open(root, entry, 0);
     assert.strictEqual(initialInfo.url, url);
     assert.notStrictEqual(new URL(url).port, String(preferred));
-    assert(url.includes('%23%3F%25'));
+    assert.strictEqual(new URL(url).pathname, '/pages/' + encodeURIComponent(filename));
     assert.strictEqual((await request(url)).body, '<h1>Hello</h1>');
     const page = await request(url + '?cache=1');
     assert.strictEqual(page.status, 200);
