@@ -28,7 +28,7 @@ module.exports = async () => {
     const config = load('config', {}, platform);
     const util = load('util', {
       './config': config, vscode,
-      opn: (target, options) => { calls.push({ target, app: Array.from(options.app) }); return Promise.resolve(); },
+      open: (target, options) => { calls.push({ target, app: [options.app.name, ...options.app.arguments] }); return Promise.resolve(); },
       './windows': { openWindows: (target, browser, args) => {
         calls.push({ target, app: [browser, ...args] }); return Promise.resolve();
       } },

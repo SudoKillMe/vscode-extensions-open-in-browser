@@ -11,7 +11,7 @@ module.exports = async () => {
         workspace: { getConfiguration: () => ({ get: () => ({ chrome: values, firefox: 'invalid' }) }) },
         Uri: { file: path => ({ toString: () => 'file://' + path }) }
       },
-      opn: (target, options) => { calls.push({ target, options }); return Promise.resolve(); },
+      open: (target, options) => { calls.push({ target, options }); return Promise.resolve(); },
       './windows': { openWindows: (target, browser, args) => { calls.push({ target, browser, args: Array.from(args) }); return Promise.resolve(); } },
       child_process: { spawn: (command, args) => {
         calls.push({ command, args: Array.from(args) });
@@ -25,8 +25,8 @@ module.exports = async () => {
     if (platform === 'darwin') {
       assert.deepStrictEqual(calls.map(c => c.args), [ ['-a', chrome, '/tmp/a.html', '--args', ...values], ['-a', 'firefox', '/tmp/a.html'], ['/tmp/a.html'] ]);
     } else if (platform === 'linux') {
-      assert.deepStrictEqual(Array.from(calls[0].options.app), [chrome, ...values]);
-      assert.deepStrictEqual(Array.from(calls[1].options.app), ['firefox']);
+      assert.deepStrictEqual([calls[0].options.app.name, ...calls[0].options.app.arguments], [chrome, ...values]);
+      assert.deepStrictEqual([calls[1].options.app.name, ...calls[1].options.app.arguments], ['firefox']);
       assert.strictEqual(calls[2].options.app, undefined);
     } else {
       assert.deepStrictEqual(calls.map(c => c.args), [values, [], []]);

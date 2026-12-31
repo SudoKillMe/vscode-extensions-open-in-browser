@@ -17,7 +17,7 @@ module.exports = async () => {
     const util = load('util', {
       './config': config, vscode,
       console: { error: (...args) => logs.push(args) },
-      opn: (target, options) => { calls.push([target, options.app && Array.from(options.app)]); return Promise.reject(failure); }
+      open: (target, options) => { calls.push([target, options.app && [options.app.name, ...options.app.arguments]]); return Promise.reject(failure); }
     }, 'linux');
     const index = load('index', { './config': config, './util': util, vscode }, 'linux');
     index.openDefault({ scheme: 'file', fsPath: '/tmp/explorer.html' });

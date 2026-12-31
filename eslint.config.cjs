@@ -20,7 +20,7 @@ module.exports = defineConfig([
             '@typescript-eslint/no-redeclare': 'warn',
             '@typescript-eslint/no-unused-expressions': 'warn',
             '@typescript-eslint/only-throw-error': 'warn',
-            // Existing VS Code command inputs and opn import use these patterns.
+            // Existing VS Code command inputs and open import use these patterns.
             '@typescript-eslint/no-explicit-any': 'off',
             '@typescript-eslint/no-require-imports': 'off',
             curly: 'warn',

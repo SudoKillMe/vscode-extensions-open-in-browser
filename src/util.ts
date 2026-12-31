@@ -4,7 +4,7 @@ import { spawn } from 'child_process';
 import { openWindows } from './windows';
 import { win32, posix } from 'path';
 
-const opn = require('opn');
+const openApp = require('open');
 
 /**
  * get standardized browser name
@@ -92,7 +92,7 @@ export const open = (path: string, browser: string = '') => {
           : reject(new Error(`open exited with code ${code}`)));
       })
     : (process.platform === 'win32' ? openWindows(browser ? vscode.Uri.file(path).toString() : path, browser, appArgs)
-      : opn(path, { app: browser ? [browser, ...appArgs] : undefined }));
+      : openApp(path, { app: browser ? { name: browser, arguments: appArgs } : undefined }));
   return launch.catch(error => {
       console.error('[open-in-browser]', error);
       vscode.window.showErrorMessage(`Open browser failed!! Please check if you have installed the browser ${browser} correctly!`);

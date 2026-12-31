@@ -286,7 +286,7 @@ Remove private information from paths and logs before sharing them.
 | --- | --- |
 | Windows | Windows PowerShell `Start-Process`, with literal paths and individually quoted arguments. Explicitly selected browsers receive an encoded file URI. |
 | macOS | `/usr/bin/open` for application names and `.app` paths, without waiting for the browser to exit. Absolute executable paths are launched directly. |
-| Linux | `opn`, using the selected browser command or its bundled `xdg-open` script for the system default application. |
+| Linux | `open`, using the selected browser command or its bundled `xdg-open` script for the system default application. |
 
 ## Development
 
