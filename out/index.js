@@ -3,10 +3,14 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.openBySpecify = exports.openDefault = void 0;
 const util_1 = require("./util");
 const vscode = require("vscode");
-function currentPageUri() {
-    return vscode.window.activeTextEditor
-        && vscode.window.activeTextEditor.document
-        && vscode.window.activeTextEditor.document.uri;
+function selectedFilePath(resource) {
+    var _a;
+    const uri = resource || ((_a = vscode.window.activeTextEditor) === null || _a === void 0 ? void 0 : _a.document.uri);
+    if (!uri || uri.scheme !== 'file' || !uri.fsPath) {
+        vscode.window.showErrorMessage('Open in Browser: Select a saved file on disk.');
+        return;
+    }
+    return uri.fsPath;
 }
 /**
  * open default browser
@@ -14,36 +18,28 @@ function currentPageUri() {
  * the browser you specified will work.
  * else the system default browser will work.
  */
-const openDefault = (path) => {
-    let uri;
-    if (path) {
-        uri = path.fsPath;
-    }
-    else {
-        const _path = currentPageUri();
-        uri = _path && _path.fsPath;
+const openDefault = (resource) => {
+    const filePath = selectedFilePath(resource);
+    if (!filePath) {
+        return;
     }
     const browser = (0, util_1.standardizedBrowserName)((0, util_1.defaultBrowser)());
-    (0, util_1.open)(uri, browser);
+    (0, util_1.open)(filePath, browser);
 };
 exports.openDefault = openDefault;
 /**
  * open specify browser
  */
-const openBySpecify = (path) => {
+const openBySpecify = (resource) => {
+    const filePath = selectedFilePath(resource);
+    if (!filePath) {
+        return;
+    }
     vscode.window.showQuickPick((0, util_1.browserItems)()).then(item => {
         if (!item) {
             return;
         }
-        let uri;
-        if (path) {
-            uri = path.fsPath;
-        }
-        else {
-            const _path = currentPageUri();
-            uri = _path && _path.fsPath;
-        }
-        (0, util_1.open)(uri, item.standardName);
+        (0, util_1.open)(filePath, item.standardName);
     });
 };
 exports.openBySpecify = openBySpecify;

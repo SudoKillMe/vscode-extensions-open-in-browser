@@ -9,7 +9,7 @@ module.exports = async () => {
     const vscode = {
       workspace: { getConfiguration: () => ({ default: setting, get: (key, fallback) => fallback }) },
       window: {
-        activeTextEditor: { document: { uri: { fsPath: '/tmp/active.html' } } },
+        activeTextEditor: { document: { uri: { scheme: 'file', fsPath: '/tmp/active.html' } } },
         showErrorMessage: message => messages.push(message)
       }
     };
@@ -20,7 +20,7 @@ module.exports = async () => {
       opn: (target, options) => { calls.push([target, options.app && Array.from(options.app)]); return Promise.reject(failure); }
     }, 'linux');
     const index = load('index', { './config': config, './util': util, vscode }, 'linux');
-    index.openDefault({ fsPath: '/tmp/explorer.html' });
+    index.openDefault({ scheme: 'file', fsPath: '/tmp/explorer.html' });
     index.openDefault(undefined);
     await Promise.resolve();
     const expected = setting === 'chrome' ? 'google-chrome' : setting;

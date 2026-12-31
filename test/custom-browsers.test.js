@@ -72,7 +72,7 @@ module.exports = async () => {
       return Promise.resolve(picked);
     };
     const index = load('index', { vscode, './util': { ...util, open: (...args) => { opened = args; } } }, platform);
-    index.openBySpecify({ fsPath: '/tmp/picker.html' });
+    index.openBySpecify({ scheme: 'file', fsPath: '/tmp/picker.html' });
     await Promise.resolve();
     assert.deepStrictEqual(opened, ['/tmp/picker.html', 'my-browser']);
     settings = [{ displayName: 'Updated', name: 'new-browser' }];
