@@ -63,7 +63,7 @@ const safariItem = {
     acceptName: ['safari']
 };
 const operaItem = {
-    description: "Windows, Mac",
+    description: "Windows, Mac, Linux",
     detail: 'A fast, secure, easy-to-use browser',
     label: 'Opera',
     standardName: 'opera',
